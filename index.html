@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lotto Rewind — what would your lottery numbers have done?</title>
+  <meta name="description" content="Rewind one set of lottery numbers through 5 years of real draws and see what they'd have won, what it would have cost, and whether you got lucky. Powerball &amp; Mega Millions run on live official data. A curiosity tool — entertainment, not prediction.">
+  <link rel="canonical" href="https://lottorewind.example/">
+  <meta name="theme-color" content="#b22222">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lotto Rewind — what would your numbers have done?">
+  <meta property="og:description" content="Rewind your lottery numbers through 5 years of real draws. What they'd have won, what it cost, whether you got lucky.">
+  <meta property="og:image" content="assets/og-image.png">
+  <meta property="og:url" content="https://lottorewind.example/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lotto Rewind — what would your numbers have done?">
+  <meta name="twitter:description" content="Rewind your lottery numbers through 5 years of real draws.">
+  <meta name="twitter:image" content="assets/og-image.png">
+</head>
+<body>
+  <div class="topbar"></div>
+  <header class="site-header"><div class="wrap">
+    <a class="brand" href="/">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#b22222"/><path d="M15 10l-6 6 6 6v-4.2c3.4 0 5.6 1.4 7 4.2.2-5-2.8-8.6-7-8.8V10z" fill="#fffdf7"/></svg>
+      Lotto Rewind
+    </a>
+    <span class="stamp">Real draws · 5 yrs</span>
+  </div></header>
+
+  <main>
+    <section class="hero"><div class="wrap">
+      <h1>What would your numbers <span class="accent">actually</span> have done?</h1>
+      <p class="tagline">Rewind one set of numbers through five years of real draws — and see what they’d have won, what it would have cost, and whether you got lucky.</p>
+      <p class="framing">A curiosity tool, not a prediction engine. Past draws don’t affect future ones. For most people the honest answer is “very little” — and that’s the fun of it.</p>
+    </div></section>
+
+    <section class="tool"><div class="wrap">
+      <div class="ticket">
+        <h2>Enter your numbers</h2>
+        <p class="sub">Birthdays, anniversaries, the set you always play. Fill any slots — even a single number works.</p>
+        <form id="entry-form" class="entry" novalidate>
+          <div class="ball-group">
+            <label for="w0">Your white balls</label>
+            <div class="balls">
+              <input id="w0" class="ball" type="number" inputmode="numeric" min="1" max="99" value="4"  aria-label="White ball 1">
+              <input id="w1" class="ball" type="number" inputmode="numeric" min="1" max="99" value="8"  aria-label="White ball 2">
+              <input id="w2" class="ball" type="number" inputmode="numeric" min="1" max="99" value="15" aria-label="White ball 3">
+              <input id="w3" class="ball" type="number" inputmode="numeric" min="1" max="99" value="16" aria-label="White ball 4">
+              <input id="w4" class="ball" type="number" inputmode="numeric" min="1" max="99" value="23" aria-label="White ball 5">
+            </div>
+          </div>
+          <div class="entry-divider" aria-hidden="true"></div>
+          <div class="ball-group">
+            <label for="special">Special ball</label>
+            <div class="balls">
+              <input id="special" class="ball s" type="number" inputmode="numeric" min="1" max="99" value="7" aria-label="Special ball (Powerball / Mega Ball)">
+            </div>
+          </div>
+          <div class="entry-actions">
+            <button id="clear-btn" type="button" class="btn secondary">Clear</button>
+            <button id="run-btn" type="submit" class="btn">Rewind ◀◀</button>
+          </div>
+        </form>
+        <p id="entry-error" class="error-msg" role="alert"></p>
+        <p class="entry-hint">The special ball is the Powerball / Mega Ball. For games without one (Lotto 47, Fantasy 5) it folds into your white numbers where it fits. Each game applies its own pools and rules.</p>
+
+        <div id="results" class="results" aria-live="polite"></div>
+      </div>
+
+      <details class="how"><div class="wrap" style="padding:0">
+        <summary>How the numbers work</summary>
+        <p>You enter up to five white balls and one special ball once. Each game applies <b>its own</b> pools and prize tiers to that same entry. If your entry can clear a game’s prize floor, you’re in <b>payout mode</b>: for every draw in the last five years, your numbers are credited to the single best tier they hit (one prize per draw), summed into an accumulated total with the biggest single win called out.</p>
+        <p>If your entry is below the floor (say, one or two numbers), there’s no prize to win, so it flips to <b>frequency mode</b> and counts how often your full combination actually appeared together.</p>
+        <p>Every payout game shows three figures — what you <b>won</b>, what it would have <b>cost</b> to play that line every draw for five years, and the <b>net</b>. The odds are exact (hypergeometric), and a quick Monte Carlo simulation places your five-year total against thousands of random runs to gauge luck.</p>
+        <p><b>Real data only:</b> Powerball and Mega Millions load live from New York State’s official open-data portal. Games without a public feed are shown as “awaiting official data” — never invented.</p>
+      </div></details>
+    </div></section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap">
+    <p class="footer-disclaimer"><strong>For fun, not fortune-telling.</strong> Lotto Rewind looks backward — it never predicts future draws, which are independent. A result here is not a prize claim; only a real ticket bought for that specific drawing can win. Jackpot and some 5-match prizes are pari-mutuel and shown as illustrative estimates. Your numbers are processed entirely in your browser and never sent anywhere.</p>
+    <p class="footer-meta">© 2026 Lotto Rewind · Powerball &amp; Mega Millions data: official open data via data.ny.gov · not affiliated with any lottery.</p>
+  </div></footer>
+
+  <script src="assets/engine.js"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
